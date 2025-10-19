@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Panel de Administración</title>
+
+  <link href="../css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="/Full-Stack-2-main-real/Administracion/css/admin.css" rel="stylesheet"/>
+
+  <style>
+    /* asegura el comportamiento del router por clase .active */
+    .content-section{display:none}
+    .content-section.active{display:block}
+    .sidebar .nav-link.active{background:#1f2937;color:#fff;border-radius:8px}
+  </style>
+    <link rel="stylesheet" href="../css/home-btn.css">
+</head>
+<body>
+  <div class="admin-container">
+
+    
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header"><h2>Panel Admin</h2></div>
+      <nav class="sidebar-nav">
+        <ul>
+          <li><a href="#" class="nav-link active" data-section="dashboard">Dashboard</a></li>
+
+          <li class="nav-divider">Órdenes</li>
+          <li><a href="#" class="nav-link" data-section="ordenes">Órdenes/Boletas</a></li>
+          <li><a href="#" class="nav-link" data-section="mostrar-boleta">Mostrar Boleta</a></li>
+
+          <li class="nav-divider">Productos</li>
+          <li><a href="#" class="nav-link" data-section="nuevo-producto">Nuevo Producto</a></li>
+          <li><a href="#" class="nav-link" data-section="productos">Productos</a></li>
+          <li><a href="#" class="nav-link" data-section="editar-producto">Editar Producto</a></li>
+
+          <li class="nav-divider">Reportes</li>
+          <li><a href="#" class="nav-link" data-section="reportes">Reportes</a></li>
+
+          <li class="nav-divider">Usuarios</li>
+          <li><a href="#" class="nav-link" data-section="usuarios">Usuarios</a></li>
+          <li><a href="#" class="nav-link" data-section="nuevo-usuario">Nuevo Usuario</a></li>
+          <li><a href="#" class="nav-link" data-section="editar-usuario">Editar Usuario</a></li>
+
+          <li class="nav-divider">Sistema</li>
+          <li><a href="#" class="nav-link" data-section="productos-criticos">Productos Críticos</a></li>
+          <li><a href="#" class="nav-link" data-section="historial-compras">Historial Compras</a></li>
+          <li><a href="#" class="nav-link" data-section="perfil">Perfil</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Main -->
+    <main class="main-content" id="main-content">
+      <header class="top-header">
+        <button class="menu-toggle" id="menuToggle">☰</button>
+        <h1 id="section-title">Dashboard</h1>
+        <div class="user-info">
+          <span id="current-user">Administrador</span>
+          <button class="btn-logout" id="logoutBtn" disabled>Cerrar Sesión</button>
+        </div>
+      </header>
+
+      <div class="content-area" id="content-area">
+        <!-- Secciones vacías, solo estructura. JS las activa/llena -->
+        <section id="dashboard-section" class="content-section active">
+          <div class="section-header">
+            <h2>Dashboard Principal</h2>
+            <p>Resumen general del sistema</p>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-card card-primary"><div class="stat-icon">📦</div><div class="stat-info"><h3>Total Productos</h3><p id="total-products">0</p></div></div>
+            <div class="stat-card card-success"><div class="stat-icon">👥</div><div class="stat-info"><h3>Total Usuarios</h3><p id="total-users">0</p></div></div>
+            <div class="stat-card card-warning"><div class="stat-icon">🛒</div><div class="stat-info"><h3>Órdenes Hoy</h3><p id="today-orders">0</p></div></div>
+            <div class="stat-card card-danger"><div class="stat-icon">⚠️</div><div class="stat-info"><h3>Productos Críticos</h3><p id="critical-products">0</p></div></div>
+          </div>
+          <div class="quick-actions">
+            <h3>Acciones Rápidas</h3>
+            <div class="actions-grid">
+              <button class="action-btn" data-section="nuevo-producto"><span>➕</span><span>Nuevo Producto</span></button>
+              <button class="action-btn" data-section="nuevo-usuario"><span>👥</span><span>Nuevo Usuario</span></button>
+              <button class="action-btn" data-section="productos-criticos"><span>⚠️</span><span>Ver Críticos</span></button>
+              <button class="action-btn" data-section="reportes"><span>📈</span><span>Ver Reportes</span></button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Órdenes -->
+        <section id="ordenes-section" class="content-section">
+          <div class="section-header"><h2>Órdenes / Boletas</h2><p>Buscar y revisar órdenes</p></div>
+          <form class="form-container">
+            <div class="form-grid">
+              <div class="form-group"><label>Nº de Orden</label><input class="form-control" placeholder="ORD-00001"></div>
+              <div class="form-group"><label>Estado</label>
+                <select class="form-control"><option>Todos</option><option>Pendiente</option><option>Pagada</option><option>Cancelada</option><option>Enviada</option></select>
+              </div>
+              <div class="form-group"><label>Desde</label><input type="date" class="form-control"></div>
+              <div class="form-group"><label>Hasta</label><input type="date" class="form-control"></div>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-primary" disabled>Buscar</button>
+              <button class="btn btn-secondary" type="reset">Limpiar</button>
+            </div>
+          </form>
+          <div class="table-container">
+            <table class="data-table">
+              <thead><tr><th>Orden</th><th>Cliente</th><th>Fecha</th><th>Estado</th><th>Total</th><th>Acciones</th></tr></thead>
+              <tbody><tr><td colspan="6" class="text-center text-muted">Sin resultados</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Mostrar Boleta -->
+        <section id="mostrar-boleta-section" class="content-section">
+          <div class="section-header"><h2>Mostrar Boleta</h2><p>Visualizar detalle</p></div>
+          <form class="form-inline mb-3">
+            <div class="row g-2">
+              <div class="col-md-6"><input class="form-control" placeholder="Nº de Orden / Boleta"></div>
+              <div class="col-md-3"><button class="btn btn-primary w-100" disabled>Buscar</button></div>
+              <div class="col-md-3"><button class="btn btn-secondary w-100" type="reset">Limpiar</button></div>
+            </div>
+          </form>
+          <div class="card p-3">
+            <div class="d-flex justify-content-between"><div><strong>Boleta:</strong> —</div><div><strong>Fecha:</strong> —</div></div>
+            <div><strong>Cliente:</strong> —</div>
+            <div class="table-responsive mt-3">
+              <table class="table">
+                <thead><tr><th>Código</th><th>Producto</th><th>Cant.</th><th>P. Unit.</th><th>Subtotal</th></tr></thead>
+                <tbody><tr><td colspan="5" class="text-center text-muted">Sin datos</td></tr></tbody>
+              </table>
+            </div>
+            <div class="text-end"><strong>Total:</strong> —</div>
+            <div class="mt-3 d-flex gap-2">
+              <button class="btn btn-outline-secondary" disabled>Imprimir</button>
+              <button class="btn btn-outline-secondary" disabled>Descargar PDF</button>
+              <button class="btn btn-outline-secondary" disabled>Enviar por Email</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Nuevo Producto -->
+        <section id="nuevo-producto-section" class="content-section">
+          <div class="section-header"><h2>➕ Nuevo Producto</h2><p>Agregar videojuego</p></div>
+          <form id="product-form" class="form-container">
+            <div class="form-grid">
+              <div class="form-group"><label>Nombre *</label><input id="product-name" class="form-control" required placeholder="Ej: Elden Ring"></div>
+              <div class="form-group"><label>Precio *</label><input id="product-price" type="number" class="form-control" step="100" min="0" required placeholder="0"></div>
+              <div class="form-group"><label>Stock *</label><input id="product-stock" type="number" class="form-control" min="0" required placeholder="0"></div>
+              <div class="form-group"><label>Stock Mínimo *</label><input id="product-min-stock" type="number" class="form-control" min="0" required placeholder="5"></div>
+              <div class="form-group full-width"><label>Descripción</label><textarea id="product-description" class="form-control" rows="3" placeholder="Descripción…"></textarea></div>
+              <div class="form-group"><label>Género *</label><select id="product-category" class="form-control" required></select></div>
+              <div class="form-group"><label>SKU</label><input id="product-sku" class="form-control" placeholder="Código único"></div>
+
+              <!-- Campos videojuegos (se rellenan con JS) -->
+              <div class="form-group"><label>Plataforma *</label><select id="product-platforms" class="form-control" required></select></div>
+              <div class="form-group"><label>Formato *</label><select id="product-format" class="form-control" required></select></div>
+              <div class="form-group"><label>Edición</label><select id="product-edition" class="form-control"></select></div>
+              <div class="form-group"><label>Fecha de Lanzamiento</label><input id="product-release" type="date" class="form-control"></div>
+              <div class="form-group"><label>Desarrollador</label><input id="product-developer" class="form-control" placeholder="FromSoftware"></div>
+              <div class="form-group"><label>Distribuidor</label><input id="product-publisher" class="form-control" placeholder="Bandai Namco"></div>
+              <div class="form-group"><label>ESRB</label><select id="product-esrb" class="form-control"><option value="">(opcional)</option></select></div>
+              <div class="form-group"><label>PEGI</label><select id="product-pegi" class="form-control"><option value="">(opcional)</option></select></div>
+              <div class="form-group"><label>Idiomas</label><select id="product-languages" class="form-control" multiple></select></div>
+              <div class="form-group full-width"><label>URL Trailer</label><input id="product-trailer" type="url" class="form-control" placeholder="https://youtu.be/..."></div>
+              <div class="form-group"><label>URL Portada</label><input id="product-cover" type="url" class="form-control" placeholder="https://.../cover.jpg"></div>
+              <div class="form-group full-width"><label>Galería (URLs separadas por coma)</label><input id="product-gallery" class="form-control" placeholder="https://img1.jpg, https://img2.jpg"></div>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-primary" disabled>Guardar Producto</button>
+              <button class="btn btn-secondary" type="reset">Limpiar</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Productos -->
+        <section id="productos-section" class="content-section">
+          <div class="section-header"><h2>Gestión de Productos</h2><p>Administrar todos</p></div>
+          <div class="table-controls">
+            <div class="search-box"><input id="product-search" class="form-control" placeholder="Buscar productos…"></div>
+            <button class="btn btn-primary" data-section="nuevo-producto">Nuevo Producto</button>
+          </div>
+          <div class="table-container">
+            <table class="data-table" id="products-table">
+              <thead><tr><th>ID</th><th>Nombre</th><th>Precio</th><th>Stock</th><th>Mínimo</th><th>Estado</th><th>Acciones</th></tr></thead>
+              <tbody id="products-tbody"><tr><td colspan="7" class="text-center">Cargando…</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Editar Producto -->
+        <section id="editar-producto-section" class="content-section">
+          <div class="section-header"><h2>Editar Producto</h2><p>Buscar por SKU y editar</p></div>
+          <form class="form-container">
+            <div class="form-grid">
+              <div class="form-group"><label>SKU *</label><input class="form-control" placeholder="ER-PS5-STD" required></div>
+              <div class="form-group"><label>Precio</label><input type="number" class="form-control" min="0" step="100" placeholder="0"></div>
+              <div class="form-group"><label>Stock</label><input type="number" class="form-control" min="0" placeholder="0"></div>
+              <div class="form-group"><label>Plataforma</label><select id="edit-platforms" class="form-control"></select></div>
+              <div class="form-group"><label>Género</label><select id="edit-category" class="form-control"></select></div>
+              <div class="form-group"><label>Formato</label><select id="edit-format" class="form-control"></select></div>
+              <div class="form-group"><label>Edición</label><select id="edit-edition" class="form-control"></select></div>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-primary" disabled>Guardar Cambios</button>
+              <button class="btn btn-secondary" type="reset">Limpiar</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Usuarios -->
+        <section id="usuarios-section" class="content-section">
+          <div class="section-header"><h2>👥 Gestión de Usuarios</h2><p>Administrar usuarios</p></div>
+          <div class="table-container">
+            <table class="data-table" id="users-table">
+              <thead><tr><th>ID</th><th>Usuario</th><th>Email</th><th>Rol</th><th>Estado</th><th>Acciones</th></tr></thead>
+              <tbody id="users-tbody"><tr><td colspan="6" class="text-center text-muted">No hay usuarios</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Nuevo / Editar Usuario -->
+        <section id="nuevo-usuario-section" class="content-section">
+          <div class="section-header"><h2>➕ Nuevo Usuario</h2><p>Crear cuenta (maqueta)</p></div>
+          <form class="form-container">
+            <div class="form-grid">
+              <div class="form-group"><label>Nombre</label><input class="form-control" placeholder="Nombre y apellido"></div>
+              <div class="form-group"><label>Email *</label><input type="email" class="form-control" required placeholder="usuario@ejemplo.com"></div>
+              <div class="form-group"><label>Contraseña *</label><input type="password" class="form-control" required></div>
+              <div class="form-group"><label>Rol *</label><select id="user-role" class="form-control" required></select></div>
+              <div class="form-group"><label>Estado *</label><select id="user-status" class="form-control" required></select></div>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-primary" disabled>Crear Usuario</button>
+              <button class="btn btn-secondary" type="reset">Limpiar</button>
+            </div>
+          </form>
+        </section>
+
+        <section id="editar-usuario-section" class="content-section">
+          <div class="section-header"><h2>Editar Usuario</h2><p>Buscar por email</p></div>
+          <form class="form-container">
+            <div class="form-grid">
+              <div class="form-group"><label>Email *</label><input type="email" class="form-control" required placeholder="usuario@ejemplo.com"></div>
+              <div class="form-group"><label>Rol</label><select id="edit-user-role" class="form-control"></select></div>
+              <div class="form-group"><label>Estado</label><select id="edit-user-status" class="form-control"></select></div>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-primary" disabled>Guardar Cambios</button>
+              <button class="btn btn-secondary" type="reset">Limpiar</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Productos críticos, Historial, Reportes, Perfil -->
+        <section id="productos-criticos-section" class="content-section">
+          <div class="section-header"><h2>⚠️ Productos con Stock Crítico</h2><p>Reabastecimiento</p></div>
+          <div class="table-container">
+            <table class="data-table"><thead><tr><th>SKU</th><th>Título</th><th>Stock</th><th>Mínimo</th><th>Acciones</th></tr></thead><tbody><tr><td colspan="5" class="text-center text-muted">Sin datos</td></tr></tbody></table>
+          </div>
+        </section>
+
+        <section id="historial-section" class="content-section">
+          <div class="section-header"><h2>Historial de Compras</h2><p>Compras por usuario</p></div>
+          <form class="form-container">
+            <div class="form-grid">
+              <div class="form-group"><label>Email del Cliente</label><input type="email" class="form-control" placeholder="cliente@correo.com"></div>
+              <div class="form-group"><label>Desde</label><input type="date" class="form-control"></div>
+              <div class="form-group"><label>Hasta</label><input type="date" class="form-control"></div>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-primary" disabled>Buscar</button>
+              <button class="btn btn-secondary" type="reset">Limpiar</button>
+            </div>
+          </form>
+          <div class="table-container">
+            <table class="data-table"><thead><tr><th>Fecha</th><th>Orden</th><th>Items</th><th>Total</th><th>Acciones</th></tr></thead><tbody><tr><td colspan="5" class="text-center text-muted">Sin resultados</td></tr></tbody></table>
+          </div>
+        </section>
+
+        <section id="reportes-section" class="content-section">
+          <div class="section-header"><h2>Reportes</h2><p>Filtros</p></div>
+          <form class="form-container">
+            <div class="form-grid">
+              <div class="form-group"><label>Rango de Fechas</label><div class="d-flex gap-2"><input type="date" class="form-control"><input type="date" class="form-control"></div></div>
+              <div class="form-group"><label>Tipo</label>
+                <div class="d-flex flex-column gap-1">
+                  <label><input type="checkbox" disabled> Ventas por período</label>
+                  <label><input type="checkbox" disabled> Top juegos vendidos</label>
+                  <label><input type="checkbox" disabled> Stock crítico</label>
+                  <label><input type="checkbox" disabled> Usuarios nuevos</label>
+                </div>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-primary" disabled>Generar</button>
+              <button class="btn btn-secondary" type="reset">Limpiar</button>
+            </div>
+          </form>
+        </section>
+
+        <section id="perfil-section" class="content-section">
+          <div class="section-header"><h2>Perfil</h2><p>Datos de sesión</p></div>
+          <div class="card p-3">
+            <div><strong>Email:</strong> <span id="perfil-email">-</span></div>
+            <div><strong>Rol:</strong> <span id="perfil-rol">-</span></div>
+            <div><strong>Estado:</strong> <span id="perfil-estado">-</span></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- JS externos, sin inline -->
+  <script src="../js/database.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/admin.js"></script>
+  <script src="../js/home-btn.js"></script>
+</body>
+</html>

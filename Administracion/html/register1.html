@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Registro de Usuario</title>
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="/Full-Stack-2-main-real/Administracion/css/register1.css">
+  <link rel="stylesheet" href="../css/home-btn.css">
+  <!-- Sugerencia mínima para feedback (opcional) -->
+  <style>
+    .form-error{color:#dc3545;font-size:.9rem;margin-top:.25rem;display:none}
+    input.valid{border-color:#198754}
+    input.invalid{border-color:#dc3545}
+    .password-match{display:block;margin-top:.25rem}
+    .strength-bar{height:6px;border-radius:4px;background:#e9ecef;margin-top:.25rem}
+    .strength-bar.weak{background:#f8d7da}
+    .strength-bar.medium{background:#ffeeba}
+    .strength-bar.strong{background:#d4edda}
+    .message.success{color:#198754;margin-top:8px}
+    .message.error{color:#dc3545;margin-top:8px}
+    #toast-box{position:fixed;right:16px;bottom:16px;display:flex;flex-direction:column;gap:8px;z-index:9999}
+  </style>
+</head>
+<body>
+  <div class="register-container">
+    <div class="register-card">
+      <div class="register-header">
+        <h1>Crear Cuenta</h1>
+        <p>Completa tus datos para registrarte</p>
+      </div>
+
+      <!-- aria-live para notificaciones -->
+      <div id="registerMessage" class="message" aria-live="polite"></div>
+
+      <form class="register-form" id="registerForm">
+        <!-- Nombre completo -->
+        <div class="form-group">
+          <label for="fullName" class="form-label">Nombre Completo</label>
+          <input
+            type="text"
+            id="fullName"
+            class="form-control"
+            placeholder="Ingresa tu nombre completo"
+            autocomplete="name"
+            minlength="2"
+            required
+          >
+          <!-- el JS creará #fullName-error si hace falta -->
+        </div>
+
+        <!-- Correo -->
+        <div class="form-group">
+          <label for="email" class="form-label">Correo electrónico</label>
+          <input
+            type="email"
+            id="email"
+            class="form-control"
+            placeholder="Ingresa tu correo electrónico"
+            autocomplete="email"
+            inputmode="email"
+            spellcheck="false"
+            required
+          >
+          <!-- el JS creará #email-error si hace falta -->
+        </div>
+
+        <!-- Usuario -->
+        <div class="form-group">
+          <label for="username" class="form-label">Nombre de Usuario</label>
+          <input
+            type="text"
+            id="username"
+            class="form-control"
+            placeholder="Elige un nombre de usuario"
+            autocomplete="username"
+            minlength="3"
+            maxlength="20"
+            pattern="^[a-zA-Z0-9_]{3,20}$"
+            title="3-20 caracteres: letras, números o guión bajo"
+            required
+          >
+          <!-- el JS creará #username-error si hace falta -->
+        </div>
+
+        <!-- Contraseña -->
+        <div class="form-group">
+          <label for="password" class="form-label">Contraseña</label>
+          <input
+            type="password"
+            id="password"
+            class="form-control"
+            placeholder="Crea una contraseña segura"
+            autocomplete="new-password"
+            minlength="8"
+            required
+          >
+          <!-- Indicadores de fuerza (el JS los usa si existen) -->
+          <div class="strength-bar" aria-hidden="true"></div>
+          <small class="strength-text" aria-hidden="true">Seguridad: Baja</small>
+          <!-- el JS creará #password-error si hace falta -->
+        </div>
+
+        <!-- Confirmación -->
+        <div class="form-group">
+          <label for="confirmPassword" class="form-label">Confirmar Contraseña</label>
+          <input
+            type="password"
+            id="confirmPassword"
+            class="form-control"
+            placeholder="Repite tu contraseña"
+            autocomplete="new-password"
+            required
+          >
+          <div class="password-match" id="passwordMatch" aria-live="polite"></div>
+          <!-- el JS creará #confirmPassword-error si hace falta -->
+        </div>
+
+        <!-- Términos -->
+        <div class="form-group" style="margin:.5rem 0 1rem">
+          <label class="form-label" for="terms" style="display:flex;gap:.5rem;align-items:center;cursor:pointer">
+            <input type="checkbox" id="terms" required>
+            <span>Acepto los <a href="#" target="_blank" rel="noopener">términos y condiciones</a></span>
+          </label>
+        </div>
+
+        <!-- Botón -->
+        <button type="submit" class="btn-register" id="registerBtn">
+          <span class="btn-text">Crear Cuenta</span>
+          <span class="btn-loading" style="display:none">
+            <div class="spinner"></div>
+            Registrando...
+          </span>
+        </button>
+      </form>
+
+      <div class="login-section">
+        <p>¿Ya tienes cuenta? <a href="login.html" class="login-link">Inicia sesión aquí</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts base de tu proyecto -->
+  <script src="js/database.js"></script>
+  <script src="js/auth.js"></script>
+
+  <!-- IMPORTANTE: este archivo debe contener el JS robusto que te pasé (RegisterSystem con validaciones) -->
+  <script src="js/register1.js"></script>
+
+  <script src="../js/home-btn.js"></script>
+</body>
+</html>
